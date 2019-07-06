@@ -29,7 +29,7 @@ If you get an error like this:
 record 83 (some-gene-id:1-1000000000) was truncated\n  file: whatever.fna
 ```
 
-Then the SeqInfo object is not being set correctly. Synder needs to know the
+Then the `SeqInfo` object is not being set correctly. `synder` needs to know the
 actual length of each genome. The user should not have to do anything special
-here, since fagin can find the data for you. If you encounter this error, then
-something is wrong in fagin and you should file an error report.
+here, since `fagin` can find the data for you. If you encounter this error, then
+something is wrong in `fagin` and you should file an error report.
