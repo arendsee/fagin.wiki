@@ -1,5 +1,3 @@
-# `fagin`
-
 ## Troubleshooting
 
 ### Incorrect synder offsets
@@ -10,7 +8,7 @@ If you get an error like this:
 record 18486 (some-gene-id:0-385) was truncated\n  file: whatever.fna
 ```
 
-Then the synder offsets are probably wrong.
+Then the `synder` offsets are probably wrong.
 
 ``` R
 # where `con` is your config object
