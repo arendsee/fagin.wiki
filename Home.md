@@ -34,7 +34,7 @@ actual length of each genome. The user should not have to do anything special
 here, since `fagin` can find the data for you. If you encounter this error, then
 something is wrong in `fagin` and you should file an error report.
 
-### subscript out of bounds
+### Subscript out of bounds
 
 If you get an error like this:
 ```
@@ -42,3 +42,17 @@ ERROR: subscript out of bounds
 ```
 Then the sequence names are not consistent in fna, gff and syn file.
 Check your input file, and make the names consistent.
+
+### Negative widths
+
+If you get an error like this:
+```
+Error in .Call2("solve_user_SEW0", start, end, width, PACKAGE = "IRanges") :
+  solving row 20: negative widths are not allowed
+```
+Then this is a problem with the synteny map. The start position should always be lower than the stop in the target species.
+
+You can fix the file by:
+```
+awk 'BEGIN{OFS="\t"}{if($5<$6){start=$5;stop=$6}else{start=$6;stop=$5};print $1,$2,$3,$4,start,stop,$7,$8}'  oldfile.syn > newfile.syn
+```
