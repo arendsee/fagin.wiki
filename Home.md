@@ -33,3 +33,12 @@ Then the `SeqInfo` object is not being set correctly. `synder` needs to know the
 actual length of each genome. The user should not have to do anything special
 here, since `fagin` can find the data for you. If you encounter this error, then
 something is wrong in `fagin` and you should file an error report.
+
+### subscript out of bounds
+
+If you get an error like this:
+```
+ERROR: subscript out of bounds
+```
+Then the sequence names are not consistent in fna, gff and syn file.
+Check your input file, and make the names consistent.
